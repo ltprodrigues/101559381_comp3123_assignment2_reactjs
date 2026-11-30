@@ -126,12 +126,18 @@ export default function Employees() {
             </nav>
 
             <main className="page-container">
-                <header className="page-heading">
-                    <p className="eyebrow">Your workspace</p>
-                    <h1>Employees</h1>
-                    <p className="page-description">
-                        View your employees and search by department or position.
-                    </p>
+                <header className="page-heading directory-heading">
+                    <div>
+                        <p className="eyebrow">Your workspace</p>
+                        <h1>Employees</h1>
+                        <p className="page-description">
+                            View your employees and search by department or position.
+                        </p>
+                    </div>
+
+                    <Link className="button-link" to="/employees/add">
+                        + Add Employee
+                    </Link>
                 </header>
 
                 <section className="panel" aria-labelledby="search-heading">
@@ -242,6 +248,7 @@ export default function Employees() {
                             <table className="employee-table">
                                 <thead>
                                     <tr>
+                                        <th scope="col">Photo</th>
                                         <th scope="col">Name</th>
                                         <th scope="col">Position</th>
                                         <th scope="col">Department</th>
@@ -251,6 +258,26 @@ export default function Employees() {
                                 <tbody>
                                     {employees.map((employee) => (
                                         <tr key={employee._id}>
+                                            <td>
+                                                <div className="employee-avatar">
+                                                    <span aria-hidden="true">
+                                                        {employee.first_name?.charAt(0)}
+                                                        {employee.last_name?.charAt(0)}
+                                                    </span>
+
+                                                    {employee.profile_picture && (
+                                                        <img
+                                                            src={employee.profile_picture}
+                                                            alt={`Profile of ${employee.first_name} ${employee.last_name}`}
+                                                            loading="lazy"
+                                                            onError={(event) => {
+                                                                event.currentTarget.style.display = 'none';
+                                                            }}
+                                                        />
+                                                    )}
+                                                </div>
+                                            </td>
+
                                             <td className="employee-name">
                                                 {employee.first_name}{' '}
                                                 {employee.last_name}
