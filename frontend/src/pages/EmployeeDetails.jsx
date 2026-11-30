@@ -160,6 +160,14 @@ export default function EmployeeDetails() {
                                     <span className="department-badge">
                                         {employee.department}
                                     </span>
+                                        <div style={{ marginTop: '16px' }}>
+                                            <Link
+                                                className="button-link"
+                                                to={`/employees/${employee._id}/edit`}
+                                            >
+                                                Edit employee
+                                            </Link>
+                                        </div>
                                 </div>
                             </div>
 
