@@ -1,7 +1,42 @@
 const Employee = require('../models/Employee');
 const logger = require('../utils/logger');
 
+const {
+    uploadProfilePicture,
+    deleteProfilePicture
+} = require('../services/profilePictureService');
+
+const removePictureSafely = async (publicId) => {
+    if (!publicId) {
+        return;
+    }
+
+    try {
+        await deleteProfilePicture(publicId);
+    } catch {
+        logger.error('Profile picture cleanup failed');
+    }
+};
+
+const publicEmployee = (employee) => {
+    const data = employee.toObject();
+    delete data.profile_picture_public_id;
+    return data;
+};
+
+const logOwnershipDenied = (request, employee) => {
+    logger.warn('Employee ownership denied', {
+        userId: request.user._id.toString(),
+        employeeId: employee._id.toString(),
+        method: request.method,
+        path: request.path
+    });
+};
+
 const createEmployee = async (request, response, next) => {
+    let uploadedPicture;
+    let saved = false;
+
     try {
         const {
             first_name,
@@ -13,6 +48,10 @@ const createEmployee = async (request, response, next) => {
             department
         } = request.body;
 
+        if (request.file) {
+            uploadedPicture = await uploadProfilePicture(request.file);
+        }
+
         const employee = await Employee.create({
             first_name,
             last_name,
@@ -21,15 +60,23 @@ const createEmployee = async (request, response, next) => {
             salary,
             date_of_joining,
             department,
-            user: request.user._id
+            user: request.user._id,
+            profile_picture: uploadedPicture?.url || null,
+            profile_picture_public_id: uploadedPicture?.publicId || null
         });
+
+        saved = true;
 
         return response.status(201).json({
             status: 'success',
             message: 'Employee created successfully',
-            employee
+            employee: publicEmployee(employee)
         });
     } catch (error) {
+        if (!saved && uploadedPicture) {
+            await removePictureSafely(uploadedPicture.publicId);
+        }
+
         next(error);
     }
 };
@@ -62,12 +109,7 @@ const getEmployeeById = async (request, response, next) => {
         }
 
         if (!employee.user.equals(request.user._id)) {
-            logger.warn('Employee ownership denied', {
-                userId: request.user._id.toString(),
-                employeeId: employee._id.toString(),
-                method: request.method,
-                path: request.path
-            });
+            logOwnershipDenied(request, employee);
 
             return response.status(403).json({
                 status: 'error',
@@ -83,9 +125,15 @@ const getEmployeeById = async (request, response, next) => {
         next(error);
     }
 };
+
 const updateEmployee = async (request, response, next) => {
+    let uploadedPicture;
+    let saved = false;
+
     try {
-        const employee = await Employee.findById(request.params.eid);
+        const employee = await Employee.findById(
+            request.params.eid
+        ).select('+profile_picture_public_id');
 
         if (!employee) {
             return response.status(404).json({
@@ -95,12 +143,7 @@ const updateEmployee = async (request, response, next) => {
         }
 
         if (!employee.user.equals(request.user._id)) {
-            logger.warn('Employee ownership denied', {
-                userId: request.user._id.toString(),
-                employeeId: employee._id.toString(),
-                method: request.method,
-                path: request.path
-            });
+            logOwnershipDenied(request, employee);
 
             return response.status(403).json({
                 status: 'error',
@@ -118,6 +161,8 @@ const updateEmployee = async (request, response, next) => {
             department
         } = request.body;
 
+        const previousPictureId = employee.profile_picture_public_id;
+
         employee.set({
             first_name,
             last_name,
@@ -128,21 +173,39 @@ const updateEmployee = async (request, response, next) => {
             department
         });
 
+        if (request.file) {
+            uploadedPicture = await uploadProfilePicture(request.file);
+
+            employee.profile_picture = uploadedPicture.url;
+            employee.profile_picture_public_id = uploadedPicture.publicId;
+        }
+
         await employee.save();
+        saved = true;
+
+        if (uploadedPicture) {
+            await removePictureSafely(previousPictureId);
+        }
 
         return response.status(200).json({
             status: 'success',
             message: 'Employee updated successfully',
-            employee
+            employee: publicEmployee(employee)
         });
     } catch (error) {
+        if (!saved && uploadedPicture) {
+            await removePictureSafely(uploadedPicture.publicId);
+        }
+
         next(error);
     }
 };
 
 const deleteEmployee = async (request, response, next) => {
     try {
-        const employee = await Employee.findById(request.query.eid);
+        const employee = await Employee.findById(
+            request.query.eid
+        ).select('+profile_picture_public_id');
 
         if (!employee) {
             return response.status(404).json({
@@ -152,13 +215,8 @@ const deleteEmployee = async (request, response, next) => {
         }
 
         if (!employee.user.equals(request.user._id)) {
-            logger.warn('Employee ownership denied', {
-                userId: request.user._id.toString(),
-                employeeId: employee._id.toString(),
-                method: request.method,
-                path: request.path
-            });
-            
+            logOwnershipDenied(request, employee);
+
             return response.status(403).json({
                 status: 'error',
                 message: 'You cannot delete this employee'
@@ -169,6 +227,8 @@ const deleteEmployee = async (request, response, next) => {
             _id: employee._id,
             user: request.user._id
         });
+
+        await removePictureSafely(employee.profile_picture_public_id);
 
         return response.status(204).send();
     } catch (error) {
@@ -213,11 +273,11 @@ const searchEmployees = async (request, response, next) => {
     }
 };
 
-module.exports = { 
-    createEmployee, 
-    getEmployees, 
-    getEmployeeById, 
-    updateEmployee, 
+module.exports = {
+    createEmployee,
+    getEmployees,
+    getEmployeeById,
+    updateEmployee,
     deleteEmployee,
-    searchEmployees 
+    searchEmployees
 };

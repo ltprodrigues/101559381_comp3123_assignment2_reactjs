@@ -12,7 +12,34 @@ const errorHandler = (error, request, response, next) => {
         errorCode: error.code
     });
 
-    // MongoDB duplicate unique field
+        // File exceeds the upload size limit
+    if (
+        error.name === 'MulterError' &&
+        error.code === 'LIMIT_FILE_SIZE'
+    ) {
+        return response.status(400).json({
+            status: 'error',
+            message: 'Profile picture must not exceed 2 MB'
+        });
+    }
+
+    // Other multipart upload errors
+    if (error.name === 'MulterError') {
+        return response.status(400).json({
+            status: 'error',
+            message: 'Invalid upload. Send one image using profile_picture.'
+        });
+    }
+
+    // Invalid image type or content
+    if (error.status === 400) {
+        return response.status(400).json({
+            status: 'error',
+            message: error.message
+        });
+    }
+
+        // MongoDB duplicate unique field
     if (error.code === 11000) {
         return response.status(409).json({
             status: 'error',

@@ -24,12 +24,28 @@ const employeeValidators = [
         .toLowerCase(),
 
     body('salary')
-        .custom((value) =>
-            typeof value === 'number' &&
-            Number.isFinite(value) &&
-            value >= 0.01
-        )
-        .withMessage('Salary must be a number greater than or equal to 0.01'),
+    .custom((value) => {
+        if (typeof value === 'number') {
+            return Number.isFinite(value) && value >= 0.01;
+        }
+
+        if (typeof value !== 'string') {
+            return false;
+        }
+
+        const salary = value.trim();
+
+        return (
+            /^\d+(\.\d{1,2})?$/.test(salary) &&
+            Number.isFinite(Number(salary)) &&
+            Number(salary) >= 0.01
+        );
+    })
+    .withMessage(
+        'Salary must be a positive number with at most two decimal places'
+    )
+    .bail()
+    .toFloat(),
 
     body('date_of_joining')
         .isString()
@@ -100,7 +116,12 @@ const searchEmployeeValidators = [
         }
 
         return true;
-    })
+    }),
+
+        body('profile_picture_public_id')
+        .not()
+        .exists()
+        .withMessage('Picture identifier is assigned automatically'),
 ];
 
 module.exports = {
