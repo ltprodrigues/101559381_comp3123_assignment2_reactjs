@@ -10,12 +10,23 @@ export default function Login() {
     const [error, setError] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
 
-    const { login } = useContext(AuthContext);
+    const {
+        login,
+        sessionMessage,
+        clearSessionMessage
+    } = useContext(AuthContext);
+
     const navigate = useNavigate();
 
     const handleSubmit = async (event) => {
         event.preventDefault();
+
+        if (isSubmitting) {
+            return;
+        }
+
         setError('');
+        clearSessionMessage();
 
         const value = identifier.trim();
 
@@ -39,7 +50,10 @@ export default function Login() {
                 ? { email: value, password }
                 : { username: value, password };
 
-            const response = await api.post('/user/login', credentials);
+            const response = await api.post(
+                '/user/login',
+                credentials
+            );
 
             login(response.data.token);
             navigate('/employees', { replace: true });
@@ -47,7 +61,9 @@ export default function Login() {
             const data = error.response?.data;
 
             if (error.response?.status === 429) {
-                setError('Too many login attempts. Please try again later.');
+                setError(
+                    'Too many login attempts. Please try again later.'
+                );
             } else if (data?.errors?.length) {
                 setError(
                     data.errors.map((item) => item.message).join(' ')
@@ -68,9 +84,17 @@ export default function Login() {
         <main>
             <h1>Login</h1>
 
+            {sessionMessage && (
+                <p className="alert-error" role="alert">
+                    {sessionMessage}
+                </p>
+            )}
+
             <form onSubmit={handleSubmit}>
                 <div>
-                    <label htmlFor="identifier">Username or email</label>
+                    <label htmlFor="identifier">
+                        Username or email
+                    </label>
                     <input
                         id="identifier"
                         name="identifier"
@@ -99,7 +123,11 @@ export default function Login() {
                     />
                 </div>
 
-                {error && <p role="alert">{error}</p>}
+                {error && (
+                    <p className="alert-error" role="alert">
+                        {error}
+                    </p>
+                )}
 
                 <button type="submit" disabled={isSubmitting}>
                     {isSubmitting ? 'Logging in...' : 'Login'}
@@ -107,7 +135,8 @@ export default function Login() {
             </form>
 
             <p>
-                Don’t have an account? <Link to="/signup">Sign up</Link>
+                Don’t have an account?{' '}
+                <Link to="/signup">Sign up</Link>
             </p>
         </main>
     );
