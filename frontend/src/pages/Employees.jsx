@@ -11,6 +11,9 @@ export default function Employees() {
     const [searchFilters, setSearchFilters] = useState(null);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState('');
+    const [deleteError, setDeleteError] = useState('');
+    const [successMessage, setSuccessMessage] = useState('');
+    const [deletingId, setDeletingId] = useState(null);
 
     const { logout } = useContext(AuthContext);
     const navigate = useNavigate();
@@ -88,6 +91,8 @@ export default function Employees() {
             filters.position = position.trim();
         }
 
+        setDeleteError('');
+        setSuccessMessage('');
         setSearchFilters(
             Object.keys(filters).length > 0 ? filters : null
         );
@@ -96,7 +101,72 @@ export default function Employees() {
     const handleClear = () => {
         setDepartment('');
         setPosition('');
+        setDeleteError('');
+        setSuccessMessage('');
         setSearchFilters(null);
+    };
+
+    const handleDelete = async (employee) => {
+        if (deletingId) {
+            return;
+        }
+
+        const fullName =
+            `${employee.first_name} ${employee.last_name}`;
+
+        const confirmed = window.confirm(
+            `Are you sure you want to delete ${fullName}? This action cannot be undone.`
+        );
+
+        if (!confirmed) {
+            return;
+        }
+
+        setDeletingId(employee._id);
+        setDeleteError('');
+        setSuccessMessage('');
+
+        try {
+            await api.delete('/emp/employees', {
+                params: {
+                    eid: employee._id
+                }
+            });
+
+            setEmployees((currentEmployees) =>
+                currentEmployees.filter(
+                    (item) => item._id !== employee._id
+                )
+            );
+
+            setSuccessMessage(
+                `${fullName} was deleted successfully.`
+            );
+        } catch (error) {
+            if (error.response?.status === 401) {
+                return;
+            }
+
+            const data = error.response?.data;
+
+            if (data?.errors?.length) {
+                setDeleteError(
+                    data.errors.map((item) => item.message).join(' ')
+                );
+            } else if (error.response?.status === 429) {
+                setDeleteError(
+                    'Too many requests. Please try again later.'
+                );
+            } else {
+                setDeleteError(
+                    error.response
+                        ? data?.message || 'Unable to delete this employee.'
+                        : 'Cannot connect to the server. Please try again.'
+                );
+            }
+        } finally {
+            setDeletingId(null);
+        }
     };
 
     const handleLogout = () => {
@@ -181,7 +251,10 @@ export default function Employees() {
                         </div>
 
                         <div className="search-actions">
-                            <button type="submit" disabled={isLoading}>
+                            <button
+                                type="submit"
+                                disabled={isLoading || deletingId !== null}
+                            >
                                 Search
                             </button>
 
@@ -189,7 +262,7 @@ export default function Employees() {
                                 className="button-secondary"
                                 type="button"
                                 onClick={handleClear}
-                                disabled={isLoading}
+                                disabled={isLoading || deletingId !== null}
                             >
                                 Clear
                             </button>
@@ -200,7 +273,7 @@ export default function Employees() {
                 <section
                     className="panel"
                     aria-labelledby="directory-heading"
-                    aria-busy={isLoading}
+                    aria-busy={isLoading || deletingId !== null}
                 >
                     <div className="panel-heading">
                         <h2 id="directory-heading">
@@ -215,6 +288,18 @@ export default function Employees() {
                             </p>
                         )}
                     </div>
+
+                    {successMessage && (
+                        <p role="status">
+                            {successMessage}
+                        </p>
+                    )}
+
+                    {deleteError && (
+                        <p className="alert-error" role="alert">
+                            {deleteError}
+                        </p>
+                    )}
 
                     {isLoading && (
                         <div className="state-message" role="status">
@@ -291,13 +376,36 @@ export default function Employees() {
                                             </td>
 
                                             <td>
-                                                <Link
-                                                    className="table-action"
-                                                    to={`/employees/${employee._id}`}
-                                                    aria-label={`View ${employee.first_name} ${employee.last_name}`}
+                                                <div
+                                                    style={{
+                                                        display: 'flex',
+                                                        alignItems: 'center',
+                                                        gap: '12px',
+                                                        flexWrap: 'wrap'
+                                                    }}
                                                 >
-                                                    View
-                                                </Link>
+                                                    <Link
+                                                        className="table-action"
+                                                        to={`/employees/${employee._id}`}
+                                                        aria-label={`View ${employee.first_name} ${employee.last_name}`}
+                                                    >
+                                                        View
+                                                    </Link>
+
+                                                    <button
+                                                        className="button-secondary"
+                                                        type="button"
+                                                        onClick={() =>
+                                                            handleDelete(employee)
+                                                        }
+                                                        disabled={deletingId !== null}
+                                                        aria-label={`Delete ${employee.first_name} ${employee.last_name}`}
+                                                    >
+                                                        {deletingId === employee._id
+                                                            ? 'Deleting...'
+                                                            : 'Delete'}
+                                                    </button>
+                                                </div>
                                             </td>
                                         </tr>
                                     ))}
