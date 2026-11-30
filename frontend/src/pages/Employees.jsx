@@ -252,6 +252,7 @@ export default function Employees() {
                                         <th scope="col">Name</th>
                                         <th scope="col">Position</th>
                                         <th scope="col">Department</th>
+                                        <th scope="col">Actions</th>
                                     </tr>
                                 </thead>
 
@@ -287,6 +288,16 @@ export default function Employees() {
                                                 <span className="department-badge">
                                                     {employee.department}
                                                 </span>
+                                            </td>
+
+                                            <td>
+                                                <Link
+                                                    className="table-action"
+                                                    to={`/employees/${employee._id}`}
+                                                    aria-label={`View ${employee.first_name} ${employee.last_name}`}
+                                                >
+                                                    View
+                                                </Link>
                                             </td>
                                         </tr>
                                     ))}

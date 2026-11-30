@@ -8,6 +8,7 @@ import Signup from './pages/Signup';
 import Employees from './pages/Employees';
 import NotFound from './pages/NotFound';
 import AddEmployee from './pages/AddEmployee';
+import EmployeeDetails from './pages/EmployeeDetails';
 
 export default function App() {
     const { isAuthenticated } = useContext(AuthContext);
@@ -44,7 +45,8 @@ export default function App() {
 
             <Route element={<ProtectedRoute />}>
                 <Route path="/employees" element={<Employees />} />
-                 <Route path="/employees/add" element={<AddEmployee />} />
+                <Route path="/employees/add" element={<AddEmployee />} />
+                <Route path="/employees/:id" element={<EmployeeDetails />} />
             </Route>
 
             <Route path="*" element={<NotFound />} />
