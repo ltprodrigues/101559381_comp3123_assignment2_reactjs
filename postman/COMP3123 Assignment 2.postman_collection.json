@@ -1,0 +1,1456 @@
+{
+  "info": {
+    "_collection_link": "https://go.postman.co/collection/58470561-7054cd45-8cbd-49c8-a219-ba2aa4f65070?source=collection_link",
+    "_exporter_id": "58470561",
+    "_postman_id": "7054cd45-8cbd-49c8-a219-ba2aa4f65070",
+    "name": "COMP3123 Assignment 2",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Employees - Search No Results (200)",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{json_web_token_0sbj}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "emp",
+            "employees",
+            "search"
+          ],
+          "port": "3000",
+          "protocol": "http",
+          "query": [
+            {
+              "key": "department",
+              "value": "it"
+            }
+          ],
+          "raw": "http://localhost:3000/api/v1/emp/employees/search?department=it"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login - User A",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n    \"username\": \"testusera\",\r\n    \"password\": \"StudyPass123!\"\r\n}"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "user",
+            "login"
+          ],
+          "port": "3000",
+          "protocol": "http",
+          "raw": "http://localhost:3000/api/v1/user/login"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Employees - Invalid Picture Type (400)",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{json_web_token_05dr}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "body": {
+          "formdata": [
+            {
+              "key": "first_name",
+              "type": "text",
+              "value": "Photo"
+            },
+            {
+              "key": "last_name",
+              "type": "text",
+              "value": "Test"
+            },
+            {
+              "key": "email",
+              "type": "text",
+              "value": "photo.test@example.com"
+            },
+            {
+              "key": "position",
+              "type": "text",
+              "value": "Developer"
+            },
+            {
+              "key": "salary",
+              "type": "text",
+              "value": "60000"
+            },
+            {
+              "key": "date_of_joining",
+              "type": "text",
+              "value": "2026-11-01"
+            },
+            {
+              "key": "department",
+              "type": "text",
+              "value": "IT"
+            },
+            {
+              "key": "profile_picture",
+              "src": [
+                "/C:/Users/Leticia GB/Downloads/COMP3074_Assignment2_F26.pdf"
+              ],
+              "type": "file"
+            }
+          ],
+          "mode": "formdata"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "emp",
+            "employees"
+          ],
+          "port": "3000",
+          "protocol": "http",
+          "raw": "http://localhost:3000/api/v1/emp/employees"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login - Rate Limit 429",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n    \"username\": \"leticia_test_b_02\",\r\n    \"password\": \"WrongPassword@123\"\r\n}"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "user",
+            "login"
+          ],
+          "port": "3000",
+          "protocol": "http",
+          "raw": "http://localhost:3000/api/v1/user/login"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Health Check",
+      "request": {
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "health"
+          ],
+          "port": "3000",
+          "protocol": "http",
+          "raw": "http://localhost:3000/health"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Signup — User A (201)",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n    \"username\": \"docker_user_a\",\r\n    \"email\": \"docker.user.a@example.com\",\r\n    \"password\": \"DockerUserA@123\"\r\n}"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "user",
+            "signup"
+          ],
+          "raw": "{{baseUrl}}/user/signup"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Signup — Duplicate User (409)",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n    \"username\": \"docker_user_a\",\r\n    \"email\": \"docker.user.a@example.com\",\r\n    \"password\": \"DockerUserA@123\"\r\n}"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "user",
+            "signup"
+          ],
+          "raw": "{{baseUrl}}/user/signup"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Signup — User B (201)",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n    \"username\": \"docker_user_b\",\r\n    \"email\": \"docker.user.b@example.com\",\r\n    \"password\": \"DockerUserB@123\"\r\n}"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "user",
+            "signup"
+          ],
+          "raw": "{{baseUrl}}/user/signup"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Signup — Invalid Data (400)",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n    \"username\": \"a\",\r\n    \"email\": \"invalid-email\",\r\n    \"password\": \"123\"\r\n}"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "user",
+            "signup"
+          ],
+          "raw": "{{baseUrl}}/user/signup"
+        }
+      },
+      "response": []
+    },
+    {
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 200', () => {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "if (pm.response.code === 200) {",
+              "    const data = pm.response.json();",
+              "",
+              "    pm.test('JWT is returned', () => {",
+              "        pm.expect(data.token).to.be.a('string').and.not.empty;",
+              "    });",
+              "",
+              "    pm.collectionVariables.set('tokenA', data.token);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "name": "Login — User A by Username (200)",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n    \"username\": \"docker_user_a\",\r\n    \"password\": \"DockerUserA@123\"\r\n}"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "user",
+            "login"
+          ],
+          "raw": "{{baseUrl}}/user/login"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login — User A by Email (200)",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n    \"email\": \"docker.user.a@example.com\",\r\n    \"password\": \"DockerUserA@123\"\r\n}"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "user",
+            "login"
+          ],
+          "raw": "{{baseUrl}}/user/login"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login — Invalid Password (401)",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n    \"username\": \"docker_user_a\",\r\n    \"password\": \"WrongPassword@123\"\r\n}"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "user",
+            "login"
+          ],
+          "raw": "{{baseUrl}}/user/login"
+        }
+      },
+      "response": []
+    },
+    {
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 200', () => {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "if (pm.response.code === 200) {",
+              "    const data = pm.response.json();",
+              "",
+              "    pm.test('JWT is returned', () => {",
+              "        pm.expect(data.token).to.be.a('string').and.not.empty;",
+              "    });",
+              "",
+              "    pm.collectionVariables.set('tokenB', data.token);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "name": "Login — User B (200",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n    \"username\": \"docker_user_b\",\r\n    \"password\": \"DockerUserB@123\"\r\n}"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "user",
+            "login"
+          ],
+          "raw": "{{baseUrl}}/user/login"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Employees — Create With Picture User A (201)",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{tokenA}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "body": {
+          "formdata": [
+            {
+              "key": "first_name",
+              "type": "text",
+              "value": "\tClara"
+            },
+            {
+              "key": "last_name",
+              "type": "text",
+              "value": "Docker"
+            },
+            {
+              "key": "email",
+              "type": "text",
+              "value": "\tclara.docker@example.com"
+            },
+            {
+              "key": "position",
+              "type": "text",
+              "value": "Developer"
+            },
+            {
+              "key": "salary",
+              "type": "text",
+              "value": "65000"
+            },
+            {
+              "key": "date_of_joining",
+              "type": "text",
+              "value": "2026-11-01"
+            },
+            {
+              "key": "department",
+              "type": "text",
+              "value": "\tEngineering"
+            },
+            {
+              "key": "profile_picture",
+              "src": [
+                "/C:/Users/Leticia GB/Downloads/images.jpg"
+              ],
+              "type": "file"
+            }
+          ],
+          "mode": "formdata"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "emp",
+            "employees"
+          ],
+          "raw": "{{baseUrl}}/emp/employees"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Employees — Invalid Picture Type (400)",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{tokenA}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "body": {
+          "formdata": [
+            {
+              "key": "first_name",
+              "type": "text",
+              "value": "\tClara"
+            },
+            {
+              "key": "last_name",
+              "type": "text",
+              "value": "Docker"
+            },
+            {
+              "key": "email",
+              "type": "text",
+              "value": "invalid.picture@example.com"
+            },
+            {
+              "key": "position",
+              "type": "text",
+              "value": "Developer"
+            },
+            {
+              "key": "salary",
+              "type": "text",
+              "value": "65000"
+            },
+            {
+              "key": "date_of_joining",
+              "type": "text",
+              "value": "2026-11-01"
+            },
+            {
+              "key": "department",
+              "type": "text",
+              "value": "\tEngineering"
+            },
+            {
+              "key": "profile_picture",
+              "src": [
+                "/C:/Users/Leticia GB/Downloads/test test.txt"
+              ],
+              "type": "file"
+            }
+          ],
+          "mode": "formdata"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "emp",
+            "employees"
+          ],
+          "raw": "{{baseUrl}}/emp/employees"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Employees — Picture Too Large",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{tokenA}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "body": {
+          "formdata": [
+            {
+              "key": "first_name",
+              "type": "text",
+              "value": "\tClara"
+            },
+            {
+              "key": "last_name",
+              "type": "text",
+              "value": "Docker"
+            },
+            {
+              "key": "email",
+              "type": "text",
+              "value": "large.picture@example.com"
+            },
+            {
+              "key": "position",
+              "type": "text",
+              "value": "Developer"
+            },
+            {
+              "key": "salary",
+              "type": "text",
+              "value": "65000"
+            },
+            {
+              "key": "date_of_joining",
+              "type": "text",
+              "value": "2026-11-01"
+            },
+            {
+              "key": "department",
+              "type": "text",
+              "value": "\tEngineering"
+            },
+            {
+              "key": "profile_picture",
+              "src": [
+                "/C:/Users/Leticia GB/Downloads/queer_pool_club_upscaled.png"
+              ],
+              "type": "file"
+            }
+          ],
+          "mode": "formdata"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "emp",
+            "employees"
+          ],
+          "raw": "{{baseUrl}}/emp/employees"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Employees — Create User B (201)",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{tokenB}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n    \"first_name\": \"Bruno\",\r\n    \"last_name\": \"Docker\",\r\n    \"email\": \"bruno.docker@example.com\",\r\n    \"position\": \"Developer\",\r\n    \"salary\": 55000,\r\n    \"date_of_joining\": \"2026-11-01\",\r\n    \"department\": \"Engineering\"\r\n}"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "emp",
+            "employees"
+          ],
+          "raw": "{{baseUrl}}/emp/employees"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Employees — List User A (200)",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{tokenA}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "emp",
+            "employees"
+          ],
+          "raw": "{{baseUrl}}/emp/employees"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Employees — List User B (200)",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{tokenB}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "emp",
+            "employees"
+          ],
+          "raw": "{{baseUrl}}/emp/employees"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Employees — No Token (401)",
+      "request": {
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "emp",
+            "employees"
+          ],
+          "raw": "{{baseUrl}}/emp/employees"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Employees — Invalid Token (401)",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{auth_secret_18f5}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "emp",
+            "employees"
+          ],
+          "raw": "{{baseUrl}}/emp/employees"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Employees — Get Own Employee (200)",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{tokenA}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "emp",
+            "employees",
+            "{{employeeAId}}"
+          ],
+          "raw": "{{baseUrl}}/emp/employees/{{employeeAId}}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Employees — Invalid ID (400)",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{tokenA}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "emp",
+            "employees",
+            "invalid-id"
+          ],
+          "raw": "{{baseUrl}}/emp/employees/invalid-id"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Employees — Not Found (404)",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{tokenA}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "emp",
+            "employees",
+            "000000000000000000000000"
+          ],
+          "raw": "{{baseUrl}}/emp/employees/000000000000000000000000"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Employees - Search Department (200)",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{tokenA}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "emp",
+            "employees",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "department",
+              "value": "Engineering"
+            }
+          ],
+          "raw": "{{baseUrl}}/emp/employees/search?department=Engineering"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Employees — Search Position (200)",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{tokenA}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "emp",
+            "employees",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "position",
+              "value": "Developer"
+            }
+          ],
+          "raw": "{{baseUrl}}/emp/employees/search?position=Developer"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Employees - Search Both Filters (200)",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{tokenA}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "emp",
+            "employees",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "department",
+              "value": "Engineering"
+            },
+            {
+              "key": "position",
+              "value": "Developer"
+            }
+          ],
+          "raw": "{{baseUrl}}/emp/employees/search?department=Engineering&position=Developer"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Employees — Search Case Insensitive (200)",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{tokenA}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "emp",
+            "employees",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "department",
+              "value": "eNgInEeRiNg"
+            }
+          ],
+          "raw": "{{baseUrl}}/emp/employees/search?department=eNgInEeRiNg"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Employees — Search Invalid Parameter (400)",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{tokenA}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "emp",
+            "employees",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "department[x]",
+              "value": "Engineering"
+            }
+          ],
+          "raw": "{{baseUrl}}/emp/employees/search?department[x]=Engineering"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Employees — Update With Picture (200)",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{tokenA}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "body": {
+          "formdata": [
+            {
+              "key": "first_name",
+              "type": "text",
+              "value": "\tClara"
+            },
+            {
+              "key": "last_name",
+              "type": "text",
+              "value": "Docker"
+            },
+            {
+              "key": "email",
+              "type": "text",
+              "value": "clara.docker@example.com"
+            },
+            {
+              "key": "position",
+              "type": "text",
+              "value": "QA Analyst"
+            },
+            {
+              "key": "salary",
+              "type": "text",
+              "value": "75000"
+            },
+            {
+              "key": "date_of_joining",
+              "type": "text",
+              "value": "2026-11-01"
+            },
+            {
+              "key": "department",
+              "type": "text",
+              "value": "Engineering"
+            },
+            {
+              "key": "profile_picture",
+              "src": [
+                "/C:/Users/Leticia GB/Downloads/The-Beauty-of-Nature-under-2mb.jpg"
+              ],
+              "type": "file"
+            }
+          ],
+          "mode": "formdata"
+        },
+        "header": [],
+        "method": "PUT",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "emp",
+            "employees",
+            "{{employeeAId}}"
+          ],
+          "raw": "{{baseUrl}}/emp/employees/{{employeeAId}}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Security — User B Cannot View A’s Employee",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{tokenB}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "emp",
+            "employees",
+            "{{employeeAId}}"
+          ],
+          "raw": "{{baseUrl}}/emp/employees/{{employeeAId}}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Security — User B Cannot Update A’s Employee",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{tokenB}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n    \"first_name\": \"Clara\",\r\n    \"last_name\": \"Docker\",\r\n    \"email\": \"clara.docker@example.com\",\r\n    \"position\": \"Unauthorized Change\",\r\n    \"salary\": 75000,\r\n    \"date_of_joining\": \"2026-11-01\",\r\n    \"department\": \"Engineering\"\r\n}"
+        },
+        "header": [],
+        "method": "PUT",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "emp",
+            "employees",
+            "{{employeeAId}}"
+          ],
+          "raw": "{{baseUrl}}/emp/employees/{{employeeAId}}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Security — User B Cannot Delete A’s Employee",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{tokenB}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "header": [],
+        "method": "DELETE",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "emp",
+            "employees"
+          ],
+          "query": [
+            {
+              "key": "eid",
+              "value": "{{employeeAId}}"
+            }
+          ],
+          "raw": "{{baseUrl}}/emp/employees?eid={{employeeAId}}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Employees — Delete Own Employee (204)",
+      "request": {
+        "header": [],
+        "method": "GET",
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Security — User A Cannot View B’s Employee",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{tokenA}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "emp",
+            "employees",
+            "{{employeeBId}}"
+          ],
+          "raw": "{{baseUrl}}/emp/employees/{{employeeBId}}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "emp",
+            "employees",
+            "{{employeeBId}}"
+          ],
+          "raw": "{{baseUrl}}/emp/employees/{{employeeBId}}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Security — User A Cannot Update B’s Employee",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{tokenA}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n    \"first_name\": \"Bruno\",\r\n    \"last_name\": \"Docker\",\r\n    \"email\": \"bruno.docker@example.com\",\r\n    \"position\": \"Unauthorized Change\",\r\n    \"salary\": 55000,\r\n    \"date_of_joining\": \"2026-11-01\",\r\n    \"department\": \"Engineering\"\r\n}"
+        },
+        "header": [],
+        "method": "PUT",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "emp",
+            "employees",
+            "{{employeeBId}}"
+          ],
+          "raw": "{{baseUrl}}/emp/employees/{{employeeBId}}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Security — User A Cannot Delete B’s Employee",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{tokenA}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "header": [],
+        "method": "DELETE",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "emp",
+            "employees",
+            "{{employeeBId}}"
+          ],
+          "raw": "{{baseUrl}}/emp/employees/{{employeeBId}}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{tokenA}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "emp",
+            "employees",
+            "{{employeeAId}}"
+          ],
+          "raw": "{{baseUrl}}/emp/employees/{{employeeAId}}"
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "json_web_token_0sbj",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_05dr",
+      "secret": true
+    },
+    {
+      "key": "baseUrl",
+      "value": ""
+    },
+    {
+      "key": "employeeAId",
+      "value": ""
+    },
+    {
+      "key": "employeeBId",
+      "value": ""
+    }
+  ]
+}
