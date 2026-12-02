@@ -444,6 +444,9 @@
       ],
       "name": "Login — User B (200",
       "request": {
+        "auth": {
+          "type": "noauth"
+        },
         "body": {
           "mode": "raw",
           "options": {
@@ -451,7 +454,7 @@
               "language": "json"
             }
           },
-          "raw": "{\r\n    \"username\": \"docker_user_b\",\r\n    \"password\": \"DockerUserB@123\"\r\n}"
+          "raw": "{\"username\":\"docker_user_b\",\"password\":\"DockerUserB@123\"}"
         },
         "header": [],
         "method": "POST",
@@ -812,7 +815,7 @@
             {
               "key": "token",
               "type": "string",
-              "value": "{{auth_secret_18f5}}"
+              "value": "{{vault:auth_secret_18f5}}"
             }
           ],
           "type": "bearer"
@@ -1234,9 +1237,9 @@
           "path": [
             "emp",
             "employees",
-            "{{employeeAId}}"
+            "6b0f89be004a4a06f6bf540b"
           ],
-          "raw": "{{baseUrl}}/emp/employees/{{employeeAId}}"
+          "raw": "{{baseUrl}}/emp/employees/6b0f89be004a4a06f6bf540b"
         }
       },
       "response": []
@@ -1255,7 +1258,7 @@
           "type": "bearer"
         },
         "header": [],
-        "method": "DELETE",
+        "method": "PUT",
         "url": {
           "host": [
             "{{baseUrl}}"
@@ -1451,6 +1454,14 @@
     {
       "key": "employeeBId",
       "value": ""
+    },
+    {
+      "key": "tokenB",
+      "secret": true
+    },
+    {
+      "key": "tokenA",
+      "secret": true
     }
   ]
 }
